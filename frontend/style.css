@@ -1,3 +1,12 @@
+/* Tipografia: Inter embutida (licença OFL), servida junto da página, então funciona offline. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
 /* Duas paletas com os mesmos nomes. O tema "sistema" escolhe uma delas pelo Windows, no
    app.js, e o resto da folha só usa as variáveis. A repaginada troca a superfície opaca
    por camadas com gradiente, borda suave e um anel de foco único. */
@@ -66,7 +75,7 @@ html, body {
   height: 100%;
   background: var(--fundo);
   color: var(--texto);
-  font: 14px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font: 14px/1.55 "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   user-select: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -214,7 +223,7 @@ main {
 .cartao > * { position: relative; z-index: 1; }
 
 h1 {
-  font: 700 27px/1.18 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font: 700 27px/1.18 "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   letter-spacing: -0.025em;
   margin: 2px 0 10px;
 }
@@ -455,7 +464,7 @@ button.perigo:hover:not(:disabled) { background: none; text-decoration: underlin
   opacity: 0.6;
 }
 .estado .selo svg { width: 28px; height: 28px; }
-.estado .titulo { font: 700 21px/1.25 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.015em; }
+.estado .titulo { font: 700 21px/1.25 "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.015em; }
 .estado .detalhe { color: var(--apagado); user-select: text; }
 
 .estado.ok { --tom: var(--verde); --tom-suave: rgba(52, 211, 153, 0.15); }
@@ -481,7 +490,7 @@ button.perigo:hover:not(:disabled) { background: none; text-decoration: underlin
   margin-bottom: 16px;
 }
 .saida .pais {
-  font: 700 15px/1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font: 700 15px/1 "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   letter-spacing: 0.04em;
   padding: 9px 10px;
   border-radius: 9px;
