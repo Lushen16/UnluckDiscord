@@ -1,5 +1,6 @@
 # O binario e distribuido pela aba Releases, nao versionado aqui.
 *.exe
+*.exe~
 
 # Restos do Windows
 Thumbs.db
