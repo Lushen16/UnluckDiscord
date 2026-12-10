@@ -537,6 +537,7 @@ button.perigo:hover:not(:disabled) { background: none; text-decoration: underlin
 .faixa.atencao { background: rgba(245, 196, 81, 0.1); border-color: rgba(245, 196, 81, 0.4); }
 .faixa.info { background: var(--destaque-suave); border-color: rgba(109, 124, 255, 0.38); }
 .faixa > span { flex: 1; min-width: 200px; }
+.faixa > .botoes-faixa { flex: none; min-width: 0; display: flex; align-items: center; gap: 14px; }
 .estado .atencao-texto { color: var(--amarelo); }
 
 /* Rodapé */
@@ -603,6 +604,8 @@ footer button.link, footer button.perigo { font-size: 12px; }
 .modal.largo h2 { margin-bottom: 14px; }
 .modal.largo .rodape-modal { margin-top: 16px; min-height: 40px; }
 .modal .rodape-modal .marcar { margin: 0; }
+.modal.sobre h2 { gap: 10px; }
+.links-sobre { list-style: none; padding: 0; margin: 4px 0 16px; display: grid; gap: 8px; }
 button.perigo-cheio { background: transparent; color: var(--vermelho); border: 1px solid rgba(248, 113, 113, 0.4); }
 button.perigo-cheio:hover:not(:disabled) { background: rgba(248, 113, 113, 0.1); }
 

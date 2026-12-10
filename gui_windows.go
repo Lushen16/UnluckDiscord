@@ -643,6 +643,22 @@ func (a *App) ReiniciarDiscord() ([]string, error) {
 
 func (a *App) VersaoNova() string { return NewerRelease() }
 
+// AtualizarVersao baixa o instalador da versão nova, confere a soma e entrega a troca para
+// ele. A janela fecha em seguida: o instalador precisa do executável livre e reabre a
+// janela quando terminar.
+func (a *App) AtualizarVersao() error {
+	path, tag, err := DownloadLatestInstaller()
+	if err != nil {
+		return err
+	}
+	log.Printf("atualizando para %s pelo instalador %s", tag, path)
+	if err := runInstaller(path); err != nil {
+		return err
+	}
+	runtime.Quit(a.ctx)
+	return nil
+}
+
 func (a *App) AbrirProton()  { runtime.BrowserOpenURL(a.ctx, protonDownloads) }
 func (a *App) AbrirAjuda()   { runtime.BrowserOpenURL(a.ctx, helpURL) }
 func (a *App) AbrirRelease() { runtime.BrowserOpenURL(a.ctx, releasesPage) }
@@ -650,6 +666,21 @@ func (a *App) AbrirRelease() { runtime.BrowserOpenURL(a.ctx, releasesPage) }
 // O executável instalado não pode apagar a si mesmo, então a remoção roda de uma cópia
 // temporária, que espera esta janela fechar antes de começar.
 func (a *App) Desinstalar() error {
+	// Instalado pelo instalador, a remoção é a dele: assim o programa também sai da lista de
+	// aplicativos do Windows. Ele chama o -uninstall deste executável para o serviço e o driver.
+	uninstaller := filepath.Join(programDir(), "unins000.exe")
+	if _, err := os.Stat(uninstaller); err == nil {
+		err = startElevated(uninstaller, []string{"/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART"})
+		if errors.Is(err, errElevationDenied) {
+			return errors.New("sem a permissão de administrador o Windows não deixa remover o serviço")
+		}
+		if err != nil {
+			return err
+		}
+		runtime.Quit(a.ctx)
+		return nil
+	}
+
 	exe, err := os.Executable()
 	if err != nil {
 		return err

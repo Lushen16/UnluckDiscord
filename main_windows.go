@@ -22,6 +22,7 @@ func main() {
 	service := flags.Bool("service", false, "")
 	install := flags.Bool("install", false, "")
 	uninstall := flags.Bool("uninstall", false, "")
+	quiet := flags.Bool("quiet", false, "")
 	owner := flags.String("owner", "", "")
 	result := flags.String("result", "", "")
 	waitPID := flags.Int("wait-pid", 0, "")
@@ -47,9 +48,12 @@ func main() {
 		os.Exit(writeResult(*result, installService(*owner)))
 	case *uninstall:
 		err := uninstallService(*waitPID)
-		if err != nil {
+		// O -quiet vem do desinstalador, que já mostra o resultado na janela dele.
+		switch {
+		case *quiet:
+		case err != nil:
 			messageBox("UnluckDiscord", "Não consegui remover tudo: "+err.Error(), windows.MB_ICONERROR)
-		} else {
+		default:
 			messageBox("UnluckDiscord", "O UnluckDiscord foi removido. O Discord volta a sair pela sua conexão normal.", windows.MB_ICONINFORMATION)
 		}
 		os.Exit(writeResult(*result, err))

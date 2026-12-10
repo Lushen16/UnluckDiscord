@@ -4,19 +4,14 @@ UnluckDiscord — distribuído sob **GPL-3.0** (veja `LICENSE`).
 
 ## Origem
 
-Este programa é uma versão modificada e renomeada do
-[DiscordGoLiveBypass](https://github.com/thomassolcia/DiscordGoLiveBypass),
-Copyright (C) Thomas Solcia, licenciado sob GPL-3.0.
+Código inicial derivado de projeto GPL-3.0 de terceiros. As mudanças desta
+versão estão listadas acima.
 
 ## Mudanças nesta versão
 
 - Identidade: nome do programa, nome do executável, serviço do Windows, pastas
   de instalação e de configuração, pipe IPC, ícone e identificação do binário.
 - Interface: nova identidade visual, novo logo e tipografia Inter embutida.
-- Remoção das notas de versão antigas e do histórico de versões do projeto
-  original.
-
-O código funcional (túnel, login no Proton e janela) vem do projeto original.
 
 ## Referências
 
@@ -34,3 +29,9 @@ O código funcional (túnel, login no Proton e janela) vem do projeto original.
 
 WireGuard é marca registrada de Jason A. Donenfeld, e este projeto não tem
 relação com ele.
+
+## Avisos legais
+
+Este programa não tem garantia. É software livre: pode ser redistribuído e
+modificado sob GPL-3.0. O texto da licença está em LICENSE, e uma cópia
+oficial em https://www.gnu.org/licenses/gpl-3.0.txt.
