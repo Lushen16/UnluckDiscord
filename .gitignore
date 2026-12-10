@@ -1,0 +1,19 @@
+# O binario e distribuido pela aba Releases, nao versionado aqui.
+*.exe
+
+# Restos do Windows
+Thumbs.db
+desktop.ini
+
+# Configuracao de IDE: e da maquina de quem edita, nao do projeto.
+.idea/
+.vscode/
+
+# Recurso de versao gerado pelo go-winres na hora do build.
+*.syso
+
+# Driver do WireGuard baixado pelo Compilar.ps1. Vem com hash conferido a cada build,
+# entao nao precisa nem deve ser versionado.
+.deps/
+winres/wireguard.dll
+LICENCA-WireGuardNT.txt
