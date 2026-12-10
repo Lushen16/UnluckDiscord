@@ -27,10 +27,10 @@ func TestValidCaptchaToken(t *testing.T) {
 
 // Abre a janela de verdade com uma página que imita o CAPTCHA do Proton: ela manda o
 // token como objeto, igual à página real. Confere a ponte que transforma o objeto em
-// texto, a validação do desafio e o fechamento sozinho. DGLB_JANELA=1 go test -run Verificacao.
+// texto, a validação do desafio e o fechamento sozinho. UNLUCK_JANELA=1 go test -run Verificacao.
 func TestJanelaVerificacaoAoVivo(t *testing.T) {
-	if os.Getenv("DGLB_JANELA") == "" {
-		t.Skip("defina DGLB_JANELA=1 para abrir a janela de verificação de teste")
+	if os.Getenv("UNLUCK_JANELA") == "" {
+		t.Skip("defina UNLUCK_JANELA=1 para abrir a janela de verificação de teste")
 	}
 	page := "data:text/html;charset=utf-8," + url.PathEscape(`<!doctype html><title>teste</title><p>verificando</p>
 <script>

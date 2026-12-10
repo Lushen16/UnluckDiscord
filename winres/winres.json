@@ -25,7 +25,7 @@
           "name": "UnluckDiscord",
           "version": "0.0.0.0"
         },
-        "description": "Leva so o Discord por uma VPN WireGuard, para o Go Live voltar",
+        "description": "Libera o Go Live do Discord com um tunel WireGuard",
         "minimum-os": "win10",
         "execution-level": "as invoker",
         "ui-access": false,
@@ -46,12 +46,12 @@
         "info": {
           "0409": {
             "ProductName": "UnluckDiscord",
-            "FileDescription": "Leva so o Discord por uma VPN WireGuard, para o Go Live voltar",
-            "CompanyName": "UnluckDiscord (base de Thomas Solcia)",
-            "LegalCopyright": "Licenca GPL-3.0. Baseado em DiscordGoLiveBypass de Thomas Solcia. Codigo em github.com/Lushen16/UnluckDiscord",
+            "FileDescription": "Libera o Go Live do Discord com um tunel WireGuard",
+            "CompanyName": "UnluckDiscord",
+            "LegalCopyright": "GPL-3.0. Copyright (C) Thomas Solcia (DiscordGoLiveBypass). Modificacoes por UnluckDiscord (Lushen16).",
             "OriginalFilename": "UnluckDiscord.exe",
             "InternalName": "UnluckDiscord",
-            "Comments": "Codigo aberto. Compilado pelo GitHub Actions, com log publico e soma SHA256 em cada release."
+            "Comments": "Programa de codigo aberto. Compilado pelo GitHub Actions, com log publico e soma SHA256 em cada release."
           }
         }
       }

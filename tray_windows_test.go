@@ -11,10 +11,10 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-// Mexe na bandeja de verdade, então só roda quando pedido: DGLB_BANDEJA=1 go test -run Bandeja.
+// Mexe na bandeja de verdade, então só roda quando pedido: UNLUCK_BANDEJA=1 go test -run Bandeja.
 func TestBandejaAoVivo(t *testing.T) {
-	if os.Getenv("DGLB_BANDEJA") == "" {
-		t.Skip("defina DGLB_BANDEJA=1 para pôr um ícone de teste na bandeja")
+	if os.Getenv("UNLUCK_BANDEJA") == "" {
+		t.Skip("defina UNLUCK_BANDEJA=1 para pôr um ícone de teste na bandeja")
 	}
 
 	if size := unsafe.Sizeof(notifyIconData{}); size != 976 {

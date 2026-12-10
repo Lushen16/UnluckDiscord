@@ -52,11 +52,11 @@ func TestParseTrace(t *testing.T) {
 	}
 }
 
-// Fala com o Discord de verdade, então só roda quando pedido: DGLB_REDE=1 go test -run AoVivo.
+// Fala com o Discord de verdade, então só roda quando pedido: UNLUCK_REDE=1 go test -run AoVivo.
 // Sem o túnel ligado, o país esperado é o da sua conexão normal.
 func TestCheckExitAoVivo(t *testing.T) {
-	if os.Getenv("DGLB_REDE") == "" {
-		t.Skip("defina DGLB_REDE=1 para consultar o Discord")
+	if os.Getenv("UNLUCK_REDE") == "" {
+		t.Skip("defina UNLUCK_REDE=1 para consultar o Discord")
 	}
 	exit, err := CheckExit(10 * time.Second)
 	if err != nil {

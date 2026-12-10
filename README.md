@@ -34,13 +34,9 @@ O bloqueio é aplicado por região, e é por isso que sair por um IP de fora o d
 
 ## Por que um túnel, e não mais um proxy
 
-Até a 1.0.4 o programa abria o Discord com `--proxy-server`, apontando para um proxy SOCKS5 gratuito. Isso liberava os botões, mas desviava só o que o Chromium do Discord faz: o gateway, a API e o resto do HTTP. Voz e vídeo saem por outro caminho, o motor de mídia nativo, em UDP, que ignora esse parâmetro, e por isso continuavam saindo do IP brasileiro.
+Um proxy comum libera só o HTTP do Discord — gateway e API — e deixa voz e vídeo no IP brasileiro. Como o bloqueio do Go Live é aplicado por região e a mídia sai por UDP, o proxy não resolve.
 
-No começo de setembro o Discord passou a recusar essa combinação. A transmissão liberava, mas quem tentava assistir ficava no carregamento e caía em "Stream failed to start", **Erro 2012**, que é o tempo limite de 20 segundos esperando o primeiro quadro de vídeo. Proxy gratuito e Tor não carregam UDP, então nenhum ajuste no modelo antigo resolvia.
-
-Desde a 2.0, o programa liga um túnel WireGuard e põe nele as faixas de IP do Discord: gateway, API, CDN e os servidores de voz e vídeo. Tudo o que o Discord faz sai pelo mesmo IP de fora, UDP incluso. A 2.1 manteve o túnel e trocou a janela preta por um aplicativo de verdade.
-
-Levar o Discord inteiro tinha um preço. A voz ia até o servidor da VPN e voltava, e com o Proton gratuito, que sai nos Estados Unidos, a chamada passava de 200 ms. Pior: o Discord escolhe a região da chamada pelo IP de quem pergunta, então quem estava no Brasil caía num servidor de Seattle. Nos testes da 2.2, a transmissão abriu para quem assistia com só o gateway, a API e a conexão da própria transmissão saindo pela VPN. Por isso, agora é só isso que passa pelo túnel. A voz, as mensagens, os anexos e o teste de latência voltam para a sua conexão, e a chamada volta para um servidor do Brasil. A câmera é a exceção, e está explicada em [Só o Go Live ou o Discord inteiro](#só-o-go-live-ou-o-discord-inteiro).
+O **UnluckDiscord** resolve com um túnel WireGuard: o gateway, a API e a própria transmissão passam pela VPN, e a voz, as mensagens e o resto do computador continuam na sua conexão. Assim o Go Live abre sem o erro 2012 e a chamada fica num servidor perto de você. A câmera é a exceção, explicada em [Só o Go Live ou o Discord inteiro](#só-o-go-live-ou-o-discord-inteiro).
 
 ## Como usar
 
@@ -78,7 +74,7 @@ Nas preferências da janela, **Pela VPN** escolhe o que passa pelo túnel.
 
 **Só o Go Live** é o padrão. Pelo túnel vão o gateway e a API do Discord, que é onde ele decide o que a conta pode fazer, e cada transmissão, só enquanto ela está aberta, seja a sua ou uma que você está assistindo. A voz, as mensagens, os anexos e as imagens seguem pela sua conexão, sem atraso, e a chamada fica num servidor do Brasil quando é você quem entra primeiro. A câmera não abre para quem assiste, porque ela viaja na mesma conexão da voz e o Discord decide o bloqueio na hora em que essa conexão nasce.
 
-**O Discord inteiro** funciona como até a 2.1: tudo do Discord passa pelo túnel. A câmera volta a funcionar, mas a voz faz a volta até o servidor da VPN e ganha esse atraso.
+**O Discord inteiro** manda tudo do Discord pelo túnel. A câmera volta a funcionar, mas a voz faz a volta até o servidor da VPN e ganha esse atraso.
 
 A troca vale na hora para o túnel, mas uma chamada em andamento continua do jeito que entrou. Depois de trocar, saia e entre de novo na chamada.
 
@@ -184,20 +180,6 @@ Lê. No modo **Só o Go Live**, é assim que ele sabe a hora de pôr uma transmi
 No modo **O Discord inteiro**, o registro não é usado para nada.
 </details>
 
-<details>
-<summary><strong>Eu usava a 2.1, o que muda?</strong></summary>
-<br>
-
-Depois de atualizar, o túnel começa no modo **Só o Go Live**: a voz volta para a sua conexão e a chamada para um servidor do Brasil. Se você usa câmera, troque para **O Discord inteiro** nas preferências. Feche o Discord pela bandeja, em **Sair**, e abra de novo, para ele refazer o teste de latência pela sua conexão.
-</details>
-
-<details>
-<summary><strong>Eu usava a 2.0, o que muda?</strong></summary>
-<br>
-
-O `.bat`, a janela preta e a permissão de administrador a cada abertura saíram. Abra a 2.1 uma vez: ela acha sozinha o arquivo que a 2.0 tinha guardado, e depois de ativar você não precisa mais dela no dia a dia. O atalho "Discord sem bloqueio" da 2.0 pode ser apagado.
-</details>
-
 ### Quando dá errado
 
 <details>
@@ -259,7 +241,7 @@ No modo **Só o Go Live**, é esperado. A câmera viaja na mesma conexão da voz
 
 A região da chamada é escolhida por quem entra primeiro. Se essa pessoa está com o Discord inteiro numa VPN, seja por uma VPN comum, pelo modo **O Discord inteiro** ou por uma versão anterior deste programa, a chamada cai nos Estados Unidos e a sua voz vai junto, mesmo saindo pela sua conexão.
 
-Logo depois de atualizar da 2.1, o Discord também pode guardar o teste de latência antigo, feito pela VPN. Feche o Discord pela bandeja, em **Sair**, e abra de novo. Se a primeira chamada ainda cair longe, feche e abra mais uma vez.
+O Discord também pode guardar um teste de latência antigo, feito pela VPN. Feche o Discord pela bandeja, em **Sair**, e abra de novo. Se a primeira chamada ainda cair longe, feche e abra mais uma vez.
 </details>
 
 <details>
@@ -350,14 +332,12 @@ Os testes rodam sem rede e sem administrador:
 go test ./...
 ```
 
-Dois testes mexem em coisa de verdade e só rodam quando pedido: `DGLB_REDE=1` consulta o Discord, e `DGLB_BANDEJA=1` põe um ícone de teste na bandeja.
+Dois testes mexem em coisa de verdade e só rodam quando pedido: `UNLUCK_REDE=1` consulta o Discord, e `UNLUCK_BANDEJA=1` põe um ícone de teste na bandeja.
 
-## Créditos
+## Licença e atribuição
 
-**UnluckDiscord** é uma versão renomeada do [DiscordGoLiveBypass](https://github.com/thomassolcia/DiscordGoLiveBypass), de Thomas Solcia, mantida sob GPL-3.0. As mudanças desta versão são de identidade: nome do programa, nome do executável, serviço do Windows, pastas de instalação e de configuração, identificação do binário e endereços do repositório. O código do túnel, do login no Proton e da janela vem do projeto original.
+O UnluckDiscord é distribuído sob **GPL-3.0** (veja `LICENSE`). É uma versão modificada e renomeada do [DiscordGoLiveBypass](https://github.com/thomassolcia/DiscordGoLiveBypass), de Thomas Solcia, também GPL-3.0; o código do túnel, do login no Proton e da janela vem desse projeto. As mudanças desta versão estão listadas no `NOTICE.md`.
 
-A ideia de passar o Discord inteiro por um túnel WireGuard, em vez de só o gateway por um proxy, veio do **[GoLiveBypass](https://github.com/bezumiya/GoLiveBypass)**, que resolve o mesmo problema com interface gráfica e plugin para Vencord. Este projeto faz por fora, sem tocar na instalação do Discord. Por isso a licença aqui é a mesma dele, GPL-3.0.
+A ideia de levar o Discord inteiro por um túnel WireGuard veio do [GoLiveBypass](https://github.com/bezumiya/GoLiveBypass) (GPL-3.0). O login no Proton segue o [protonvpn-wg-confgen](https://github.com/hatemosphere/protonvpn-wg-confgen) (GPL-3.0).
 
-O caminho do login no Proton, com os endereços da API, os códigos de erro e o formato do certificado, segue o **[protonvpn-wg-confgen](https://github.com/hatemosphere/protonvpn-wg-confgen)**, também GPL-3.0.
-
-O túnel usa o driver WireGuardNT e as bibliotecas `wireguard-windows` e `wireguard-go`, da WireGuard LLC, a janela usa o Wails e o login usa o `go-srp` do Proton, cada um sob a sua licença. A do driver vai junto no `.zip`, em `LICENCA-WireGuardNT.txt`. WireGuard é marca registrada de Jason A. Donenfeld, e este projeto não tem relação com ele.
+O túnel usa o driver WireGuardNT e as bibliotecas `wireguard-windows` e `wireguard-go`, da WireGuard LLC, a janela usa o Wails e o login usa o `go-srp` do Proton, cada um sob a sua licença. A licença do driver vai junto no `.zip`, em `LICENCA-WireGuardNT.txt`. WireGuard é marca registrada de Jason A. Donenfeld, e este projeto não tem relação com ele.

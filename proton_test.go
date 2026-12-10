@@ -178,10 +178,10 @@ func TestCallRespostaQueNaoEJSON(t *testing.T) {
 
 // Fala com o Proton de verdade, mas só pede os parâmetros de login de um usuário que não
 // existe: nenhuma conta é usada. Pega cedo o dia em que o Proton recusar a versão de app
-// (código 5003) ou trocar a assinatura do módulo do SRP. DGLB_REDE=1 go test -run AoVivo.
+// (código 5003) ou trocar a assinatura do módulo do SRP. UNLUCK_REDE=1 go test -run AoVivo.
 func TestProtonAuthInfoAoVivo(t *testing.T) {
-	if os.Getenv("DGLB_REDE") == "" {
-		t.Skip("defina DGLB_REDE=1 para consultar o Proton")
+	if os.Getenv("UNLUCK_REDE") == "" {
+		t.Skip("defina UNLUCK_REDE=1 para consultar o Proton")
 	}
 	client := newProtonClient()
 	var info struct {
@@ -190,10 +190,10 @@ func TestProtonAuthInfoAoVivo(t *testing.T) {
 		ServerEphemeral string `json:"ServerEphemeral"`
 		Salt            string `json:"Salt"`
 	}
-	if err := client.call(context.Background(), http.MethodPost, "/auth/info", map[string]any{"Username": "teste-dglb-inexistente"}, nil, &info); err != nil {
+	if err := client.call(context.Background(), http.MethodPost, "/auth/info", map[string]any{"Username": "teste-unluck-inexistente"}, nil, &info); err != nil {
 		t.Fatalf("auth/info: %v", err)
 	}
-	auth, err := srp.NewAuth(info.Version, "teste-dglb-inexistente", []byte("senha de teste"), info.Salt, info.Modulus, info.ServerEphemeral)
+	auth, err := srp.NewAuth(info.Version, "teste-unluck-inexistente", []byte("senha de teste"), info.Salt, info.Modulus, info.ServerEphemeral)
 	if err != nil {
 		t.Fatalf("o módulo do SRP não passou na verificação: %v", err)
 	}
