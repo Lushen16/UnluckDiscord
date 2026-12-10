@@ -46,6 +46,26 @@ jobs:
         shell: pwsh
         run: ./Compilar.ps1 -Versao $env:VERSAO
 
+      # Versão e hash fixos, conferidos antes de rodar: o instalador do Inno roda no runner e
+      # o que ele gera vai para a release.
+      - name: Instalar o Inno Setup
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe'
+          $hashEsperado = '9c73c3bae7ed48d44112a0f48e66742c00090bdb5bef71d9d3c056c66e97b732'
+          $exe = Join-Path $env:RUNNER_TEMP 'innosetup.exe'
+          Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $exe
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne $hashEsperado) { throw "O instalador do Inno Setup nao bate com o hash esperado (veio $hash)." }
+          $destino = Join-Path $env:RUNNER_TEMP 'inno'
+          $p = Start-Process $exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', '/NOICONS', "/DIR=$destino" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "O Inno Setup nao instalou (codigo $($p.ExitCode))." }
+          "ISCC=$(Join-Path $destino 'ISCC.exe')" | Out-File -Encoding ascii -Append $env:GITHUB_ENV
+
+      - name: Gerar instalador
+        shell: pwsh
+        run: ./installer/Gerar-instalador.ps1 -Versao $env:VERSAO -Iscc $env:ISCC
+
       - name: Empacotar e gerar somas
         shell: pwsh
         run: |
@@ -54,7 +74,11 @@ jobs:
 
           Compress-Archive -Force -DestinationPath $zip -Path UnluckDiscord.exe, Validar-rota.ps1, README.md, LICENSE, LICENCA-WireGuardNT.txt
 
-          $linhas = foreach ($arquivo in @($zip, 'UnluckDiscord.exe')) {
+          # O instalador vai para a raiz com nome fixo: e por ele que a janela acha o arquivo
+          # quando avisa de versao nova, e a soma dele e conferida antes de rodar.
+          Copy-Item dist/UnluckDiscord-Setup.exe UnluckDiscord-Setup.exe
+
+          $linhas = foreach ($arquivo in @('UnluckDiscord-Setup.exe', $zip, 'UnluckDiscord.exe')) {
             '{0}  {1}' -f (Get-FileHash $arquivo -Algorithm SHA256).Hash, $arquivo
           }
           $linhas | Out-File -Encoding ascii SHA256SUMS.txt
@@ -67,7 +91,9 @@ jobs:
         continue-on-error: true
         uses: actions/attest-build-provenance@v2
         with:
-          subject-path: UnluckDiscord.exe
+          subject-path: |
+            UnluckDiscord.exe
+            UnluckDiscord-Setup.exe
 
       - name: Publicar release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -76,7 +102,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "${{ github.ref_name }}"
-          $arquivos = @("$env:ZIP", "UnluckDiscord.exe", "SHA256SUMS.txt")
+          $arquivos = @("UnluckDiscord-Setup.exe", "$env:ZIP", "UnluckDiscord.exe", "SHA256SUMS.txt")
 
           # Republicar a mesma tag refaz a release do zero, inclusive as notas: manter as
           # antigas deixaria descrição de um build que não existe mais.
@@ -99,4 +125,5 @@ jobs:
           name: UnluckDiscord-windows-amd64
           path: |
             UnluckDiscord.exe
+            UnluckDiscord-Setup.exe
             SHA256SUMS.txt

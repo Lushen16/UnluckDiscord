@@ -1,343 +1,201 @@
 <div align="center">
 
-<img src="winres/icone-256.png" alt="" width="96">
+<img src="winres/icone-256.png" alt="" width="104">
 
 # UnluckDiscord
 
-**Passa o Go Live do Discord por uma VPN fora do Brasil e deixa a voz e as mensagens na sua conexão.**
+### Seu Go Live de volta no Discord
 
-[![Versão](https://img.shields.io/github/v/release/Lushen16/UnluckDiscord?style=flat-square&label=vers%C3%A3o&color=5865F2)](../../releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Lushen16/UnluckDiscord/total?style=flat-square&label=downloads&color=5865F2)](../../releases)
+Só a transmissão passa pela VPN. A voz, o jogo e o resto do computador continuam na sua conexão.
+
+<br>
+
+<a href="https://github.com/Lushen16/UnluckDiscord/releases/latest/download/UnluckDiscord-Setup.exe"><img src="https://img.shields.io/badge/Baixar_o_instalador-6D7CFF?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar o instalador" height="44"></a>
+
+**[Baixe aqui](https://github.com/Lushen16/UnluckDiscord/releases/latest/download/UnluckDiscord-Setup.exe)** · Windows 10 e 11 · grátis e de código aberto
+
+<br>
+
+[![Versão](https://img.shields.io/github/v/release/Lushen16/UnluckDiscord?style=flat-square&label=vers%C3%A3o&color=6D7CFF)](../../releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Lushen16/UnluckDiscord/total?style=flat-square&label=downloads&color=9A6BFF)](../../releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/Lushen16/UnluckDiscord/ci.yml?style=flat-square&label=build)](../../actions)
-[![Licença](https://img.shields.io/github/license/Lushen16/UnluckDiscord?style=flat-square&label=licen%C3%A7a)](LICENSE)
-![Windows](https://img.shields.io/badge/plataforma-Windows%2010%20e%2011-0078D4?style=flat-square)
-
-[**Baixar**](../../releases/latest) · [Como usar](#como-usar) · [FAQ](#faq) · [Compilar](#compilar-do-código-fonte)
+[![Licença](https://img.shields.io/github/license/Lushen16/UnluckDiscord?style=flat-square&label=licen%C3%A7a&color=34D399)](LICENSE)
 
 </div>
 
-Você abre o programa, entra com a sua conta gratuita do Proton VPN ou escolhe um arquivo WireGuard, e clica em Ativar. A partir daí um serviço do Windows mantém um túnel que leva para fora do Brasil só o que o Discord precisa para liberar o Go Live, desde que o computador liga. Você abre o Discord pelo atalho de sempre e o Go Live funciona.
+---
 
-> **Windows 10 e 11.** Por padrão, só o gateway e a API do Discord e as transmissões mudam de rota. A voz da chamada, as mensagens, os anexos, o jogo que você está transmitindo e o resto do computador continuam na sua conexão normal. Quem precisa da câmera pode pôr o Discord inteiro no túnel, com a voz mais lenta. O servidor de saída é o da sua VPN, então a confiança que vale é a que você tem nela.
+## O que ele faz
 
-## Por que o Go Live parou de funcionar
+Desde agosto de 2026 o Discord bloqueia Go Live, compartilhamento de tela e vídeo no Brasil, por [ordem da ANPD](https://www.gov.br/anpd/pt-br/assuntos/noticias/em-medida-preventiva-anpd-determina-que-discord-suspenda-transmissoes-ao-vivo-no-brasil). O bloqueio é por região, então basta a transmissão sair por um IP de fora.
 
-Em 17 de agosto de 2026, a ANPD determinou, em [medida preventiva](https://www.gov.br/anpd/pt-br/assuntos/noticias/em-medida-preventiva-anpd-determina-que-discord-suspenda-transmissoes-ao-vivo-no-brasil), que o Discord suspendesse transmissão de tela e vídeo no Brasil. A decisão veio depois de um caso grave, envolvendo a morte de uma adolescente alvo de uma campanha coordenada de assédio em várias plataformas. O Discord cumpriu a ordem e publicou uma [carta à comunidade brasileira](https://discord.com/blog/a-letter-to-the-discord-community-in-brazil) dizendo que trabalha para restaurar os recursos.
+O UnluckDiscord faz isso com um túnel WireGuard que leva **só o necessário** para fora do Brasil:
 
-Na prática, para quem está no Brasil:
-
-| parou | continua |
+| | |
 | --- | --- |
-| Go Live, transmissão de tela, chamadas de vídeo | mensagens, servidores, canais de voz sem vídeo |
+| 🛡️ **Só a transmissão passa pela VPN** | Voz sem atraso e nada de ping alto no jogo. |
+| ⚡ **Liga sozinho com o Windows** | Depois de ativar, é só abrir o Discord pelo atalho de sempre. |
+| 🪟 **Sem janela preta** | A permissão de administrador é pedida uma vez só. |
 
-O bloqueio é aplicado por região, e é por isso que sair por um IP de fora o desfaz. Este projeto não opina sobre a decisão da ANPD nem sobre o caso que a motivou: ele muda a rota da sua conexão, como uma VPN faria.
+## Como instalar
 
-## Por que um túnel, e não mais um proxy
+**1. Baixe e instale**
 
-Um proxy comum libera só o HTTP do Discord — gateway e API — e deixa voz e vídeo no IP brasileiro. Como o bloqueio do Go Live é aplicado por região e a mídia sai por UDP, o proxy não resolve.
+[Baixe aqui](https://github.com/Lushen16/UnluckDiscord/releases/latest/download/UnluckDiscord-Setup.exe) o `UnluckDiscord-Setup.exe` e abra. Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece porque o programa ainda não tem assinatura digital (veja [É confiável?](#é-confiável)). No fim, a janela do UnluckDiscord abre sozinha.
 
-O **UnluckDiscord** resolve com um túnel WireGuard: o gateway, a API e a própria transmissão passam pela VPN, e a voz, as mensagens e o resto do computador continuam na sua conexão. Assim o Go Live abre sem o erro 2012 e a chamada fica num servidor perto de você. A câmera é a exceção, explicada em [Só o Go Live ou o Discord inteiro](#só-o-go-live-ou-o-discord-inteiro).
+**2. Escolha a VPN**
 
-## Como usar
+Você precisa de uma conta gratuita no [Proton VPN](https://protonvpn.com). Não precisa instalar o app do Proton. Na janela, use um dos dois caminhos:
 
-### A VPN
+- **Entrar com o Proton**: digite o e-mail e a senha da conta, escolha o país e pronto. O programa gera a configuração sozinho.
+- **Tenho o arquivo .conf**: em [account.protonvpn.com](https://account.protonvpn.com/downloads), vá em **Downloads** e depois em **WireGuard configuration**. Escolha **Windows** e um servidor gratuito fora do Brasil, clique em **Create** e baixe. O arquivo aparece sozinho na janela.
 
-O túnel precisa de um servidor WireGuard. O jeito gratuito é uma conta no Proton VPN, criada em [protonvpn.com](https://protonvpn.com). Não precisa instalar o aplicativo do Proton. Com a conta em mãos, há dois caminhos:
+Qualquer outra VPN que entregue um arquivo WireGuard também serve.
 
-- **Entrar com a conta dentro do programa.** Na aba **Entrar com o Proton**, você digita o e-mail e a senha, escolhe o país e o programa gera a configuração sozinho. Se a conta tiver verificação em duas etapas, ele pede o código; se o Proton pedir um CAPTCHA, ele abre numa janelinha.
-- **Baixar o arquivo no site.** Em [account.protonvpn.com](https://account.protonvpn.com/downloads), abra **Downloads**, vá até **WireGuard configuration**, escolha **Windows** e um servidor gratuito fora do Brasil, clique em **Create** e baixe o `.conf`.
+**3. Clique em Ativar**
 
-Qualquer outra VPN que entregue um arquivo WireGuard serve do mesmo jeito, e quem já paga uma usa o arquivo dela.
+Responda **Sim** no aviso do Windows. Pronto: o túnel fica ligado e volta sozinho toda vez que o computador liga. Abra o Discord pelo atalho de sempre e o Go Live funciona.
 
-### Da primeira vez
+> Se o Discord já estava aberto, a janela avisa para reiniciá-lo, para as conexões antigas também passarem pelo túnel.
 
-1. Baixe o `.zip` na aba [Releases](../../releases) e extraia numa pasta.
-2. Abra o `UnluckDiscord.exe`.
-3. Entre com a conta do Proton, ou deixe a janela achar o `.conf` que você baixou: ele aparece sozinho na lista, vindo da pasta Downloads. Se estiver em outro lugar, arraste para a janela ou clique em **Escolher**.
-4. Clique em **Ativar** e responda **Sim** no aviso do Windows. É a única vez que ele pede permissão de administrador: para instalar o serviço que mantém o túnel.
+## No dia a dia
 
-Com a opção marcada, o Discord abre sozinho quando o túnel liga. Se ele já estava aberto, a janela avisa para reiniciar, para as conexões que ele já tinha também passarem pelo túnel.
+Você não precisa fazer nada. A janela fica na bandeja, perto do relógio, e serve para:
 
-A instalação copia o programa para Arquivos de Programas e põe um atalho no menu Iniciar. O `.zip` baixado pode ir para a lixeira.
+- ver em que país o Discord enxerga você;
+- ligar e desligar o túnel;
+- trocar de servidor;
+- escolher o que passa pela VPN.
 
-### No dia a dia
+| Pela VPN | O que acontece |
+| --- | --- |
+| **Só o Go Live** (padrão) | A transmissão passa pelo túnel. A voz e as mensagens seguem direto, sem atraso. A câmera não abre para quem assiste. |
+| **O Discord inteiro** | A câmera também funciona, mas a voz passa pela VPN e fica mais lenta. |
 
-Nada. O túnel liga sozinho quando o Windows inicia, e você abre o Discord pelo atalho de sempre.
+Depois de trocar o modo, saia e entre de novo na chamada.
 
-A janela serve para ver e mexer: mostra em que país o Discord vê você, liga e desliga o túnel, troca o servidor e abre o Discord. Minimizar esconde a janela na bandeja, perto do relógio, e o menu do ícone faz as mesmas coisas. O tema claro, escuro ou o do Windows se escolhe no canto de cima.
+## Atualizações
 
-O X pergunta o que você quer: deixar o programa na bandeja, com o túnel ligado e o Go Live funcionando, ou desligar o túnel e fechar. Marcando **Não perguntar de novo**, a escolha vira o padrão, e dá para trocá-la nas preferências.
+Quando sai uma versão nova, a janela mostra no topo **"Você está na versão X e a Y já saiu"**. Clique em **Atualizar agora** e o resto é automático:
 
-### Só o Go Live ou o Discord inteiro
+1. A janela baixa o instalador novo.
+2. Confere o SHA-256 dele com o publicado na release.
+3. Instala.
+4. Reabre a janela já atualizada.
 
-Nas preferências da janela, **Pela VPN** escolhe o que passa pelo túnel.
-
-**Só o Go Live** é o padrão. Pelo túnel vão o gateway e a API do Discord, que é onde ele decide o que a conta pode fazer, e cada transmissão, só enquanto ela está aberta, seja a sua ou uma que você está assistindo. A voz, as mensagens, os anexos e as imagens seguem pela sua conexão, sem atraso, e a chamada fica num servidor do Brasil quando é você quem entra primeiro. A câmera não abre para quem assiste, porque ela viaja na mesma conexão da voz e o Discord decide o bloqueio na hora em que essa conexão nasce.
-
-**O Discord inteiro** manda tudo do Discord pelo túnel. A câmera volta a funcionar, mas a voz faz a volta até o servidor da VPN e ganha esse atraso.
-
-A troca vale na hora para o túnel, mas uma chamada em andamento continua do jeito que entrou. Depois de trocar, saia e entre de novo na chamada.
-
-## Antes de confiar no arquivo
-
-O Windows vai avisar que o programa não tem assinatura digital, e desconfiar de `.exe` baixado da internet é o instinto certo.
-
-O binário não é montado na máquina de ninguém: o GitHub Actions compila a partir deste código, com log público na aba **Actions**, e cada release traz um `SHA256SUMS.txt` gerado no mesmo build. Para conferir o que você baixou:
-
-```
-Get-FileHash UnluckDiscord.exe -Algorithm SHA256
-```
-
-Se não bater com a linha correspondente do `SHA256SUMS.txt`, apague o arquivo. E quem preferir não confiar em binário nenhum pode [compilar](#compilar-do-código-fonte), com um comando só.
-
-Dentro do executável vai o driver WireGuardNT, o mesmo que o cliente oficial do WireGuard para Windows usa, sem nenhuma modificação. Ele é baixado no build do site oficial e só entra se o hash bater com o que o próprio cliente oficial fixa, e vem assinado pela WireGuard LLC.
-
-Ao abrir, a janela consulta a API pública do GitHub só para saber se existe uma versão mais nova, e mostra um aviso quando existe. Ela nunca baixa nem troca nada sozinha. Nada é enviado nessa consulta, nem identificador nem informação da máquina.
+O túnel volta sozinho com a mesma configuração.
 
 ## FAQ
-
-### No dia a dia
-
-<details>
-<summary><strong>Preciso de conta numa VPN?</strong></summary>
-<br>
-
-Precisa de um servidor WireGuard, e a conta gratuita do Proton VPN é o jeito mais simples de ter um. A conta é sua e o arquivo também: o programa não traz chave embutida, porque uma chave dividida entre milhares de pessoas derruba a conexão de todas (o WireGuard trata cada chave como um aparelho só) e ainda poria o tráfego de todo mundo na conta de uma pessoa.
-</details>
-
-<details>
-<summary><strong>Por que não usar uma VPN comum direto?</strong></summary>
-<br>
-
-Dá, e funciona. A diferença é que a VPN comum leva o computador inteiro: o jogo que você está transmitindo ganha ping, a voz da chamada também, e banco, streaming e downloads passam a sair pelo servidor dela. Aqui só o Go Live vai pelo túnel. Se você não se importa de pôr tudo na VPN, ela resolve com o mesmo esforço.
-</details>
 
 <details>
 <summary><strong>Preciso abrir o programa toda vez?</strong></summary>
 <br>
 
-Não. O túnel fica num serviço do Windows, que liga sozinho com o computador. A janela só é necessária para ativar da primeira vez, ver o estado ou trocar alguma coisa.
+Não. O túnel roda num serviço do Windows que liga junto com o computador. A janela só serve para ativar, ver o estado ou trocar alguma coisa.
 </details>
 
 <details>
-<summary><strong>O que fica instalado no meu computador?</strong></summary>
+<summary><strong>Vai deixar minha internet lenta?</strong></summary>
 <br>
 
-Um serviço chamado `UnluckDiscord`, o programa em `C:\Program Files\UnluckDiscord`, um atalho no menu Iniciar e o adaptador de rede do túnel, com o driver WireGuardNT. A configuração da VPN, com a chave, fica em `C:\ProgramData\UnluckDiscord`, numa pasta que só o sistema e os administradores leem. O tema e as outras escolhas da janela ficam em `%APPDATA%\UnluckDiscord`.
-
-**Desinstalar**, no canto de baixo da janela, remove tudo isso, inclusive o driver.
+No modo **Só o Go Live**, não. Só a transmissão dá a volta pelo servidor da VPN, e quem assiste vê a imagem com um pouco mais de atraso. Se travar, troque de servidor pela janela: o plano gratuito do Proton às vezes fica cheio.
 </details>
 
 <details>
-<summary><strong>Vai ficar lento?</strong></summary>
+<summary><strong>É seguro digitar a senha do Proton?</strong></summary>
 <br>
 
-No modo **Só o Go Live**, a voz, as mensagens e o resto do computador não mudam. Quem dá a volta pelo servidor da VPN é a transmissão, então a imagem chega a quem assiste com um pouco mais de atraso, mais ou menos o quanto o servidor está longe. No modo **O Discord inteiro**, a voz faz a mesma volta, e com o Proton gratuito nos Estados Unidos isso passa de 200 ms.
-
-O plano gratuito do Proton tem velocidade média e servidores às vezes cheios. Se a transmissão engasgar, gere um arquivo com outro servidor e arraste para a janela.
-</details>
-
-<details>
-<summary><strong>Funciona no Discord estável, PTB e Canary?</strong></summary>
-<br>
-
-Nos três. O túnel pega o tráfego de qualquer um deles, e o serviço acompanha o registro dos três para saber quando uma transmissão abre. O botão "Abrir o Discord" abre o que já estiver aberto ou, se nenhum estiver, o primeiro instalado: estável, depois PTB, depois Canary.
-
-O Discord no navegador não escreve esse registro, então no modo **Só o Go Live** o serviço não vê a transmissão abrir e ela sai pela sua conexão. Para transmitir pelo navegador, troque para **O Discord inteiro**.
-</details>
-
-<details>
-<summary><strong>É seguro digitar a senha do Proton no programa?</strong></summary>
-<br>
-
-A senha não sai do computador nem é gravada. O login usa o SRP do Proton, o mesmo do app oficial: o programa só prova ao Proton que conhece a senha, sem enviá-la. Com a sessão aberta, ele gera um par de chaves, pede ao Proton um certificado para a chave pública, monta a configuração e encerra a sessão na hora. O que fica é só a configuração, igual à que o site entregaria, guardada na pasta protegida do serviço.
-
-Uma ressalva honesta: o Proton não tem uma API pública para programas de terceiros. O programa fala com a mesma API do app oficial para Linux e se apresenta como ele, como fazem outras ferramentas da comunidade. Se um dia o Proton mudar isso, o login para de funcionar até sair uma versão nova, e o caminho do arquivo `.conf` baixado no site continua valendo.
-</details>
-
-<details>
-<summary><strong>O Proton pediu uma verificação</strong></summary>
-<br>
-
-De vez em quando o Proton pede um CAPTCHA no login. Ele abre numa janelinha separada, com a página oficial do Proton. Resolvido, a janelinha fecha sozinha e o login continua de onde parou.
-</details>
-
-<details>
-<summary><strong>Quero trocar de servidor ou de VPN</strong></summary>
-<br>
-
-Clique em **Trocar de servidor**. Na tela que abre, você escolhe outro arquivo `.conf` ou entra com a conta do Proton e escolhe o país; arrastar um arquivo para a janela abre a mesma tela. Depois de confirmar a troca, o túnel passa a usar o novo servidor na hora.
-
-A configuração gerada pela conta tem validade: o programa pede um ano ao Proton, e a data que ele concedeu aparece na janela quando ela é criada. Depois disso, é só gerar outra.
-</details>
-
-<details>
-<summary><strong>O serviço lê o registro do Discord?</strong></summary>
-<br>
-
-Lê. No modo **Só o Go Live**, é assim que ele sabe a hora de pôr uma transmissão no túnel: o Discord anota no `renderer_js.log`, dentro de `%APPDATA%\discord\logs` (ou `discordptb` e `discordcanary`), quando vai abrir uma transmissão e a que servidor de mídia conectou. O serviço acompanha esse arquivo enquanto ele cresce e só procura essas linhas. Nada do arquivo é guardado nem sai do computador. No registro do próprio serviço fica só a hora em que cada transmissão abre e fecha e o servidor do Discord que ela usou.
-
-No modo **O Discord inteiro**, o registro não é usado para nada.
-</details>
-
-### Quando dá errado
-
-<details>
-<summary><strong>A janela mostra "Servidor sem resposta"</strong></summary>
-<br>
-
-O servidor da VPN parou de responder. Enquanto isso, o serviço tira o Discord do túnel, para ele continuar funcionando, só sem Go Live. Quando o servidor volta, o túnel volta sozinho. Se demorar, gere um arquivo com outro servidor no site da VPN e arraste para a janela.
-</details>
-
-<details>
-<summary><strong>A janela mostra "O Discord ainda vê o Brasil"</strong></summary>
-<br>
-
-O túnel está ligado, mas o servidor escolhido não tirou você do Brasil. Gere um arquivo com um servidor de outro país e troque pela janela.
-</details>
-
-<details>
-<summary><strong>Apareceu "não é uma configuração WireGuard válida"</strong></summary>
-<br>
-
-O arquivo está incompleto ou não é de WireGuard. Arquivo de OpenVPN (`.ovpn`) não serve. Gere de novo no site da VPN, na opção de WireGuard.
-</details>
-
-<details>
-<summary><strong>Apareceu que a permissão de administrador foi negada</strong></summary>
-<br>
-
-O aviso do Windows foi respondido com Não ou fechado. Clique em Ativar de novo e responda Sim. Se a sua conta não for administradora, o Windows pede a senha de uma que seja.
-</details>
-
-<details>
-<summary><strong>Apareceu "não consegui criar o adaptador de rede do túnel"</strong></summary>
-<br>
-
-O Windows recusou o driver ou o adaptador. Antivírus com proteção de rede costuma ser o motivo: adicione o `UnluckDiscord.exe` de Arquivos de Programas às exceções. Outro app de VPN ligado ao mesmo tempo também pode atrapalhar; desligue-o e tente de novo.
-</details>
-
-<details>
-<summary><strong>O Go Live continua bloqueado ou dá Erro 2012</strong></summary>
-<br>
-
-Confira três coisas. Plugin de bypass ativo no Vencord ou BetterDiscord mexe na conexão depois que o Discord abre e pode desfazer o túnel: desative e tente de novo. Quem assiste também precisa estar com o Go Live liberado, por este programa ou por uma VPN. E o `Validar-rota.ps1`, que vem no `.zip`, mostra o modo do túnel e por onde cada parte do Discord está saindo.
-
-No modo **Só o Go Live**, com a transmissão aberta, a linha **Transmissões no túnel** dos detalhes técnicos tem que mostrar pelo menos 1. Se ela fica em 0, o serviço não viu a transmissão no registro do Discord, e ela saiu pela sua conexão. Isso acontece com o Discord no navegador. Troque para **O Discord inteiro** e, se resolver, abra uma issue contando qual Discord você usa.
-
-Se a transmissão abre, mas quem assiste fica carregando, olhe as linhas de servidor de mídia no resultado do script. Se uma delas aparece em vermelho, o Discord mudou os servidores de mídia de lugar de novo e o túnel ainda não conhece a faixa nova: abra uma issue com esse resultado.
-</details>
-
-<details>
-<summary><strong>A câmera não abre para quem assiste</strong></summary>
-<br>
-
-No modo **Só o Go Live**, é esperado. A câmera viaja na mesma conexão da voz, e o Discord decide se ela pode ser vista na hora em que essa conexão nasce, pelo IP de onde ela vem. Trocar o caminho no meio da chamada não muda a decisão. Para usar a câmera, troque para **O Discord inteiro** nas preferências, saia da chamada e entre de novo.
-</details>
-
-<details>
-<summary><strong>A voz continua num servidor dos Estados Unidos</strong></summary>
-<br>
-
-A região da chamada é escolhida por quem entra primeiro. Se essa pessoa está com o Discord inteiro numa VPN, seja por uma VPN comum, pelo modo **O Discord inteiro** ou por uma versão anterior deste programa, a chamada cai nos Estados Unidos e a sua voz vai junto, mesmo saindo pela sua conexão.
-
-O Discord também pode guardar um teste de latência antigo, feito pela VPN. Feche o Discord pela bandeja, em **Sair**, e abra de novo. Se a primeira chamada ainda cair longe, feche e abra mais uma vez.
-</details>
-
-<details>
-<summary><strong>Como mandar informação útil numa issue</strong></summary>
-<br>
-
-Com o Discord aberto, clique com o botão direito no `Validar-rota.ps1`, escolha **Executar com o PowerShell** e cole o resultado na issue, junto de um print da janela. Nada ali mostra a chave da VPN. O registro da janela fica em `%APPDATA%\UnluckDiscord\janela.log`.
-</details>
-
-### Segurança e risco
-
-<details>
-<summary><strong>É seguro?</strong></summary>
-<br>
-
-O que entra no túnel passa pelo servidor da VPN que você escolheu, criptografado pelo WireGuard até lá. A chave fica só no seu computador, numa pasta que só o sistema e os administradores leem. A janela só entrega a chave ao serviço depois de conferir que o canal entre os dois pertence mesmo ao sistema, e nada no programa mostra ou registra a chave, nem em mensagem de erro.
+É. A senha não é enviada nem gravada: o login usa o SRP do Proton, que prova que você conhece a senha sem transmiti-la. A chave da VPN é gerada no seu computador e fica numa pasta que só o sistema e os administradores leem.
 </details>
 
 <details>
 <summary><strong>Vou tomar ban?</strong></summary>
 <br>
 
-O programa muda a rota da sua conexão, não modifica o Discord nem automatiza nada. É o mesmo que usar uma VPN, coisa que muita gente faz sem problema. Ainda assim não existe garantia, e a decisão é sua.
+O programa muda só a rota da conexão, igual a uma VPN. Ele não modifica o Discord nem automatiza nada. Mesmo assim não existe garantia, e a decisão é sua.
 </details>
 
 <details>
-<summary><strong>Meu antivírus reclamou</strong></summary>
+<summary><strong>Funciona no Discord PTB, Canary e no navegador?</strong></summary>
 <br>
 
-Programa novo, sem assinatura digital, que instala um serviço e cria adaptador de rede: é o retrato do que antivírus desconfia. O código está todo aqui, o binário sai do GitHub Actions com log público e cada release traz as somas SHA256.
+No estável, no PTB e no Canary, sim. No navegador, use o modo **O Discord inteiro**.
 </details>
 
-## Como funciona por dentro
+<details>
+<summary><strong>Como desinstalar?</strong></summary>
+<br>
 
-Um executável só faz três papéis. Aberto normalmente, é a janela, feita com o [Wails](https://wails.io): HTML e JavaScript simples, desenhados pelo navegador embutido do Windows (WebView2), e o resto em Go. Com `-service`, é o serviço do Windows que mantém o túnel. E com `-install` ou `-uninstall`, é o passo que a janela roda com administrador para instalar ou remover esse serviço.
+Clique em **Desinstalar**, no canto de baixo da janela, ou remova em **Configurações > Aplicativos**. Os dois caminhos removem tudo, inclusive o serviço e o driver do túnel.
+</details>
 
-O serviço roda como sistema a partir de Arquivos de Programas, onde só administrador escreve. Ele cria um adaptador com o driver WireGuardNT e põe nele rotas para endereços do Discord. Rota mais específica vence a rota padrão, então só esse tráfego entra no túnel, e o Windows escolhe isso sozinho para qualquer programa, inclusive o motor de mídia nativo do Discord.
+<details>
+<summary><strong>Deu problema</strong></summary>
+<br>
 
-O Discord usa quatro faixas: `162.159.128.0/20`, um trecho da Cloudflare com gateway, API, CDN e o teste de latência, `104.29.128.0/18`, outro trecho da Cloudflare, onde ficam hoje os servidores de voz e vídeo, e `66.22.192.0/18` e `195.62.89.0/24`, os blocos próprios do Discord, onde a voz ficava até setembro de 2026, mais os equivalentes em IPv6. Os blocos próprios aparecem no registro do RIPE com o nome do Discord; o trecho da voz não aparece em registro nenhum, e quem mostra é o log do próprio cliente, com o IP de cada servidor de mídia a que ele conecta. No modo **O Discord inteiro**, as quatro faixas vão para o túnel.
+- **"Servidor sem resposta"**: o servidor da VPN caiu. O Discord continua funcionando, só sem Go Live. Troque de servidor ou espere ele voltar.
+- **"O Discord ainda vê o Brasil"**: o servidor escolhido não tirou você do Brasil. Escolha um de outro país.
+- **Erro 2012 ou Go Live bloqueado**: desative plugins de bypass do Vencord ou BetterDiscord. Lembre que quem assiste também precisa estar liberado.
+- **"Não consegui criar o adaptador de rede"**: adicione o `C:\Program Files\UnluckDiscord\UnluckDiscord.exe` às exceções do antivírus e desligue outras VPNs.
 
-No modo **Só o Go Live**, vai só o trecho `162.159.128.0/20` e o equivalente em IPv6, recortados. O serviço resolve na hora os nomes da CDN, das imagens e do teste de latência e tira do túnel os endereços deles, quebrando o trecho em blocos menores em volta de cada um. Um endereço que também atende o gateway ou a API nunca sai, mesmo que outro nome aponte para ele, e se o gateway aparecer num endereço fora do trecho, esse endereço entra sozinho. Os servidores de voz e vídeo ficam fora, e cada transmissão entra sozinha: o serviço acompanha o `renderer_js.log` do Discord, vê a linha em que ele anuncia a transmissão e depois a conexão ao servidor de mídia dela, e põe no túnel uma rota só para aquele IP, que sai quando a transmissão fecha. Entre o anúncio e a conexão passam uns 0,4 segundo, pouco para ler o arquivo e mexer na rota com segurança. Por isso, assim que a transmissão é anunciada, as faixas de mídia inteiras entram no túnel, menos o servidor da voz em uso, e saem quando o IP certo aparece ou depois de 10 segundos.
+Não resolveu? Abra uma [issue](../../issues) com um print da janela e o arquivo `%APPDATA%\UnluckDiscord\janela.log`.
+</details>
 
-Trocar de modo, ou abrir e fechar uma transmissão, mexe só nas rotas que mudaram. O adaptador continua de pé, porque recriá-lo derrubaria o gateway, que reconectaria pela sua conexão antes de o túnel voltar.
+## É confiável?
 
-As rotas só entram depois que o servidor da VPN responde ao primeiro handshake, e saem se ele passar três minutos sem responder. Um servidor fora do ar nunca deixa o Discord sem conexão: no máximo sem Go Live, até ele voltar.
+O executável é compilado pelo GitHub Actions direto deste código, com log público na aba [Actions](../../actions). Cada release traz um `SHA256SUMS.txt` para você conferir o que baixou:
 
-A janela e o serviço conversam por um named pipe que só aceita o sistema, os administradores e o usuário que instalou. Antes de mandar a chave da VPN, a janela confere que o dono do pipe é o sistema, para nenhum outro programa poder se passar pelo serviço. Para mostrar o país, a janela pergunta ao gateway do Discord, em `gateway.discord.gg/cdn-cgi/trace`, com que IP e de que país você chega. É o IP do gateway que decide o que a conta pode fazer, e o pedido faz o mesmo caminho que o app.
-
-O login do Proton roda na janela, sem administrador. Ele faz o SRP com a [biblioteca do próprio Proton](https://github.com/ProtonMail/go-srp), escolhe na lista do Proton o servidor gratuito de menor pontuação fora do Brasil, gera um par de chaves Ed25519, pede um certificado para a chave pública e deriva dela a chave X25519 que o WireGuard usa, a mesma conta que a biblioteca de VPN do Proton faz. A configuração vai para o serviço pelo mesmo pipe de um arquivo importado e não passa pelo disco do usuário. O CAPTCHA do Proton se recusa a ser mostrado dentro de outra página, mas foi feito para rodar num WebView2, então abre numa janela própria, num processo separado: se algo der errado ali, só a janelinha fecha.
-
-## Compilar do código-fonte
-
-Precisa do [Go](https://go.dev/dl/). No PowerShell, na pasta do projeto:
-
-```
-.\Compilar.ps1
-```
-
-É o mesmo script que a release usa: baixa o WireGuardNT do site oficial, confere o hash, embute o driver, o ícone e a identificação no executável e compila com as tags que o Wails pede. Não precisa do Node nem do CLI do Wails: a página da janela é HTML, CSS e JavaScript sem etapa de build.
-
-| arquivo | conteúdo |
-| --- | --- |
-| `main_windows.go` | escolhe entre janela, serviço, instalação e remoção |
-| `gui_windows.go` | métodos que a página chama, preferências e tema |
-| `frontend/` | a página da janela |
-| `tray_windows.go` | ícone na bandeja, direto na API do Windows |
-| `service_windows.go` | serviço, instalação, remoção e a pasta protegida da configuração |
-| `engine_windows.go` | adaptador WireGuardNT, rotas e acompanhamento do handshake |
-| `state.go` | quando pôr e tirar as rotas, em funções puras |
-| `split.go` | leitura das linhas de transmissão do registro do Discord e as rotas que saem delas |
-| `watch.go` | acompanhamento do registro, linha a linha, e aviso ao túnel quando as rotas mudam |
-| `logtail_windows.go` | leitura do `renderer_js.log` sem travar o Discord, inclusive quando ele troca de arquivo |
-| `ipc.go`, `ipc_windows.go` | canal entre a janela e o serviço |
-| `wgconf_windows.go` | leitura e validação do `.conf`, sem expor a chave |
-| `routes.go` | faixas de IP do Discord, as rotas de cada modo e resolução dos domínios |
-| `trace.go` | país e IP que o Discord enxerga |
-| `wgfile.go` | busca do `.conf` nos Downloads |
-| `discord.go` | detecção da instalação e abertura do Discord |
-| `elevate_windows.go` | pedido de administrador e lista de processos |
-| `update.go` | consulta da última release no GitHub |
-| `proton.go` | login no Proton, lista de servidores, certificado e montagem da configuração |
-| `gui_proton_windows.go` | o login do Proton visto pela janela |
-| `captcha_windows.go` | janelinha do CAPTCHA, com um WebView2 só dela |
-
-Os testes rodam sem rede e sem administrador:
-
-```
-go test ./...
+```powershell
+Get-FileHash .\UnluckDiscord-Setup.exe -Algorithm SHA256
 ```
 
-Dois testes mexem em coisa de verdade e só rodam quando pedido: `UNLUCK_REDE=1` consulta o Discord, e `UNLUCK_BANDEJA=1` põe um ícone de teste na bandeja.
+Se o resultado não bater com a linha do `SHA256SUMS.txt`, apague o arquivo. O driver de rede é o WireGuardNT oficial, assinado pela WireGuard LLC e sem nenhuma modificação. A única consulta que a janela faz por conta própria é ao GitHub, para saber se existe versão nova, e ela não envia nenhum dado seu.
+
+## Para desenvolvedores
+
+Você precisa do [Go](https://go.dev/dl/) e, para gerar o instalador, do [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup`). No PowerShell, na pasta do projeto:
+
+```powershell
+.\Compilar.ps1 -Versao v1.2.0                     # gera o UnluckDiscord.exe
+.\installer\Gerar-instalador.ps1 -Versao v1.2.0   # gera o dist\UnluckDiscord-Setup.exe
+go test ./...                                     # testes, sem rede e sem administrador
+```
+
+**Para publicar uma versão**, crie a tag e envie:
+
+```powershell
+git tag v1.2.0
+git push origin v1.2.0
+```
+
+O GitHub Actions compila, gera o instalador e as somas e publica a release. Quem já tem o programa instalado recebe o aviso de atualização. Só tags no formato `vX.Y.Z` geram aviso.
+
+<details>
+<summary><strong>Como funciona por dentro</strong></summary>
+<br>
+
+Um executável só faz três papéis:
+
+- aberto normalmente, é a janela, feita com [Wails](https://wails.io) (HTML, CSS e JavaScript no WebView2, e o resto em Go);
+- com `-service`, é o serviço do Windows que mantém o túnel;
+- com `-install` e `-uninstall`, instala e remove esse serviço.
+
+O serviço cria um adaptador com o driver WireGuardNT e coloca nele rotas só para os endereços do Discord. Rota mais específica vence a rota padrão, então só esse tráfego entra no túnel.
+
+No modo **Só o Go Live**, o serviço acompanha o `renderer_js.log` do Discord e põe cada transmissão no túnel só enquanto ela está aberta.
+
+As rotas só entram depois que o servidor da VPN responde. Se ele parar de responder, elas saem, e o Discord nunca fica sem conexão.
+
+A janela e o serviço conversam por um named pipe que só o sistema, os administradores e o dono da instalação acessam.
+</details>
 
 ## Licença e atribuição
 
-O UnluckDiscord é distribuído sob **GPL-3.0** (veja `LICENSE`). É uma versão modificada e renomeada do [DiscordGoLiveBypass](https://github.com/thomassolcia/DiscordGoLiveBypass), de Thomas Solcia, também GPL-3.0; o código do túnel, do login no Proton e da janela vem desse projeto. As mudanças desta versão estão listadas no `NOTICE.md`.
+O UnluckDiscord é distribuído sob **GPL-3.0** (veja `LICENSE`). É derivado de
+projeto GPL-3.0 de terceiros; autores, trechos reaproveitados e avisos legais
+estão no `NOTICE.md`. A ideia do túnel WireGuard veio do
+[GoLiveBypass](https://github.com/bezumiya/GoLiveBypass) e o login no Proton
+segue o [protonvpn-wg-confgen](https://github.com/hatemosphere/protonvpn-wg-confgen),
+ambos GPL-3.0.
 
-A ideia de levar o Discord inteiro por um túnel WireGuard veio do [GoLiveBypass](https://github.com/bezumiya/GoLiveBypass) (GPL-3.0). O login no Proton segue o [protonvpn-wg-confgen](https://github.com/hatemosphere/protonvpn-wg-confgen) (GPL-3.0).
-
-O túnel usa o driver WireGuardNT e as bibliotecas `wireguard-windows` e `wireguard-go`, da WireGuard LLC, a janela usa o Wails e o login usa o `go-srp` do Proton, cada um sob a sua licença. A licença do driver vai junto no `.zip`, em `LICENCA-WireGuardNT.txt`. WireGuard é marca registrada de Jason A. Donenfeld, e este projeto não tem relação com ele.
+O túnel usa o driver WireGuardNT e as bibliotecas `wireguard-windows` e `wireguard-go`, da WireGuard LLC, a janela usa o Wails e o login usa o `go-srp` do Proton, cada um sob a sua licença. A licença do driver vai junto no instalador e no `.zip`, em `LICENCA-WireGuardNT.txt`. WireGuard é marca registrada de Jason A. Donenfeld, e este projeto não tem relação com ele.

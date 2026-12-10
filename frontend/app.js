@@ -20,6 +20,7 @@ const s = {
   versaoNova: '',
   confirmandoRemocao: false,
   troca: false,
+  sobre: false,
   pedidoFechar: null,
   lembrarFechar: false,
   modoTrocado: false,
@@ -205,8 +206,10 @@ function avisos() {
       <button data-acao="atualizar" ${s.ocupado ? 'disabled' : ''}>${s.ocupado === 'atualizar' ? 'Atualizando…' : 'Atualizar'}</button></div>`;
   }
   if (s.versaoNova) {
-    html += `<div class="faixa info" data-chave="versao"><span>Saiu a versão ${esc(s.versaoNova)}.</span>
-      <button data-acao="baixar">${icone('externo')} Baixar</button></div>`;
+    const baixando = s.ocupado === 'atualizar-versao';
+    html += `<div class="faixa info" data-chave="versao"><span>Você está na versão ${esc(app?.version)} e a ${esc(s.versaoNova)} já saiu.</span>
+      <span class="botoes-faixa"><button class="link" data-acao="baixar">${icone('externo')} Novidades</button>
+      <button class="principal" data-acao="atualizar-versao" ${s.ocupado ? 'disabled' : ''}>${baixando ? 'Baixando…' : 'Atualizar agora'}</button></span></div>`;
   }
   return html;
 }
@@ -539,8 +542,37 @@ function desenharRodape() {
           <button class="link" data-acao="cancelar-remocao">Cancelar</button></span>`
       : `<button class="link" data-acao="pedir-remocao">Desinstalar</button>`;
   }
-  return `<span class="lado"><button class="link" data-acao="ajuda">${icone('externo')} Ajuda e perguntas frequentes</button></span>
+  return `<span class="lado"><button class="link" data-acao="ajuda">${icone('externo')} Ajuda e perguntas frequentes</button>
+      <button class="link" data-acao="abrir-sobre">Sobre</button></span>
     <span class="lado">${direita}</span>`;
+}
+
+// Só a pasta frontend vai embutida no executável, então LICENSE e NOTICE.md abrem no repositório.
+const enderecosSobre = {
+  licenca: 'https://github.com/Lushen16/UnluckDiscord/blob/main/LICENSE',
+  gpl: 'https://www.gnu.org/licenses/gpl-3.0.txt',
+  avisos: 'https://github.com/Lushen16/UnluckDiscord/blob/main/NOTICE.md',
+};
+
+function modalSobre() {
+  if (!s.sobre) return '';
+  const versao = document.getElementById('versao').textContent;
+  return `<div class="fundo-modal" data-acao="fechar-sobre" data-chave="modal-sobre">
+      <section class="modal sobre" role="dialog" aria-modal="true" aria-labelledby="titulo-sobre">
+        <h2 id="titulo-sobre">UnluckDiscord <span class="versao">${esc(versao)}</span></h2>
+        <p>Copyright (C) 2026 Yago Luis</p>
+        <p>Software livre sob GPL-3.0, sem garantia de nenhum tipo.</p>
+        <ul class="links-sobre">
+          <li><button class="link" data-acao="sobre-link" data-endereco="licenca">${icone('externo')} Licença</button></li>
+          <li><button class="link" data-acao="sobre-link" data-endereco="gpl">${icone('externo')} Texto oficial da GPL-3.0</button></li>
+          <li><button class="link" data-acao="sobre-link" data-endereco="avisos">${icone('externo')} Avisos e atribuições</button></li>
+        </ul>
+        <div class="rodape-modal">
+          <span></span>
+          <button data-acao="fechar-sobre">Fechar</button>
+        </div>
+      </section>
+    </div>`;
 }
 
 // A pergunta do X. Deixar na bandeja vem primeiro porque é o que mantém o Go Live
@@ -576,7 +608,7 @@ function desenhar() {
   document.getElementById('versao').textContent = s.app.version;
   aplicar(tela, configurado() ? painel() : telaInicial());
   aplicar(rodape, desenharRodape());
-  aplicar(sobreposicao, modalTroca() + modalFechar());
+  aplicar(sobreposicao, modalTroca() + modalFechar() + modalSobre());
 }
 
 function aplicar(alvo, html) {
@@ -672,6 +704,7 @@ const acoes = {
   proton: () => go().AbrirProton(),
   ajuda: () => go().AbrirAjuda(),
   baixar: () => go().AbrirRelease(),
+  'atualizar-versao': () => acao('atualizar-versao', () => go().AtualizarVersao()),
   ativar: () => acao('ativar', async () => {
     const discordAberto = (s.app?.discord_open?.length || 0) > 0;
     await go().Ativar(s.escolhido.path);
@@ -733,6 +766,8 @@ const acoes = {
     s.pedidoFechar = null;
   }),
   'fechar-cancelar': () => { s.pedidoFechar = null; s.lembrarFechar = false; desenhar(); },
+  'abrir-sobre': () => { s.sobre = true; desenhar(); },
+  'fechar-sobre': () => { s.sobre = false; desenhar(); },
   'proton-criar': () => go().AbrirCadastroProton(),
   'proton-entrar': () => acaoProton(async () => {
     const p = s.proton;
@@ -782,6 +817,10 @@ document.addEventListener('click', (evento) => {
     escolher([...s.candidatos, s.escolhido].find((c) => c && c.path === alvo.dataset.arquivo));
     return;
   }
+  if (alvo.dataset.acao === 'sobre-link') {
+    window.runtime.BrowserOpenURL(enderecosSobre[alvo.dataset.endereco]);
+    return;
+  }
   const fn = acoes[alvo.dataset.acao];
   if (fn) fn();
 });
@@ -808,6 +847,7 @@ document.addEventListener('keydown', (evento) => {
   if (evento.key === 'Escape') {
     if (s.pedidoFechar) acoes['fechar-cancelar']();
     else if (s.troca) acoes['fechar-troca']();
+    else if (s.sobre) acoes['fechar-sobre']();
   }
   if (evento.key === 'Enter' && evento.target.matches('input[data-campo]')) {
     evento.preventDefault();
@@ -834,5 +874,10 @@ window.runtime.EventsOn('pedido-fechar', (temBandeja) => {
 aplicarTema();
 go().Preferencias().then((prefs) => { s.prefs = prefs; aplicarTema(); desenhar(); }).catch(() => {});
 atualizar().then(carregarCandidatos);
-go().VersaoNova().then((tag) => { s.versaoNova = tag; desenhar(); }).catch(() => {});
+// A janela pode passar dias na bandeja, então a consulta à última versão se repete.
+function conferirVersao() {
+  go().VersaoNova().then((tag) => { s.versaoNova = tag; desenhar(); }).catch(() => {});
+}
+conferirVersao();
+setInterval(conferirVersao, 6 * 60 * 60 * 1000);
 setInterval(atualizar, 3000);

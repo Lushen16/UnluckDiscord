@@ -48,7 +48,7 @@
             "ProductName": "UnluckDiscord",
             "FileDescription": "Libera o Go Live do Discord com um tunel WireGuard",
             "CompanyName": "UnluckDiscord",
-            "LegalCopyright": "GPL-3.0. Copyright (C) Thomas Solcia (DiscordGoLiveBypass). Modificacoes por UnluckDiscord (Lushen16).",
+            "LegalCopyright": "GPL-3.0. Copyright (C) 2026 Yago Luis. Software livre, sem garantia; autores e trechos de terceiros em NOTICE.md.",
             "OriginalFilename": "UnluckDiscord.exe",
             "InternalName": "UnluckDiscord",
             "Comments": "Programa de codigo aberto. Compilado pelo GitHub Actions, com log publico e soma SHA256 em cada release."
