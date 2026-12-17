@@ -4,15 +4,15 @@
 
 # UnluckDiscord
 
-### Seu Go Live de volta no Discord
+### Roteamento seletivo do Discord no Windows
 
-Só a transmissão passa pela VPN. A voz, o jogo e o resto do computador continuam na sua conexão.
+Aplicativo em Go e Wails para escolher quais conexões do Discord passam pelo túnel WireGuard.
 
 <br>
 
 <a href="https://github.com/Lushen16/UnluckDiscord/releases/latest/download/UnluckDiscord-Setup.exe"><img src="https://img.shields.io/badge/Baixar_o_instalador-6D7CFF?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar o instalador" height="44"></a>
 
-**[Baixe aqui](https://github.com/Lushen16/UnluckDiscord/releases/latest/download/UnluckDiscord-Setup.exe)** · Windows 10 e 11 · grátis e de código aberto
+Windows 10 e 11 · [Notas da versão e arquivos](https://github.com/Lushen16/UnluckDiscord/releases/latest) · GPL-3.0
 
 <br>
 
@@ -27,21 +27,15 @@ Só a transmissão passa pela VPN. A voz, o jogo e o resto do computador continu
 
 ## O que ele faz
 
-Desde agosto de 2026 o Discord bloqueia Go Live, compartilhamento de tela e vídeo no Brasil, por [ordem da ANPD](https://www.gov.br/anpd/pt-br/assuntos/noticias/em-medida-preventiva-anpd-determina-que-discord-suspenda-transmissoes-ao-vivo-no-brasil). O bloqueio é por região, então basta a transmissão sair por um IP de fora.
+No modo padrão, o UnluckDiscord encaminha a transmissão do Go Live pelo WireGuard e mantém a voz e as mensagens na conexão direta. Também é possível encaminhar todo o tráfego do Discord pelo túnel.
 
-O UnluckDiscord faz isso com um túnel WireGuard que leva **só o necessário** para fora do Brasil:
-
-| | |
-| --- | --- |
-| 🛡️ **Só a transmissão passa pela VPN** | Voz sem atraso e nada de ping alto no jogo. |
-| ⚡ **Liga sozinho com o Windows** | Depois de ativar, é só abrir o Discord pelo atalho de sempre. |
-| 🪟 **Sem janela preta** | A permissão de administrador é pedida uma vez só. |
+A interface fica na bandeja do Windows. Um serviço em segundo plano mantém a configuração entre reinicializações.
 
 ## Como instalar
 
 **1. Baixe e instale**
 
-[Baixe aqui](https://github.com/Lushen16/UnluckDiscord/releases/latest/download/UnluckDiscord-Setup.exe) o `UnluckDiscord-Setup.exe` e abra. Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece porque o programa ainda não tem assinatura digital (veja [É confiável?](#é-confiável)). No fim, a janela do UnluckDiscord abre sozinha.
+Na [página da versão mais recente](https://github.com/Lushen16/UnluckDiscord/releases/latest), confira os arquivos publicados e baixe `UnluckDiscord-Setup.exe`. O instalador ainda não tem assinatura digital. Consulte a seção [É confiável?](#é-confiável) e o arquivo `SHA256SUMS.txt` da versão antes de instalar.
 
 **2. Escolha a VPN**
 
@@ -69,8 +63,8 @@ Você não precisa fazer nada. A janela fica na bandeja, perto do relógio, e se
 
 | Pela VPN | O que acontece |
 | --- | --- |
-| **Só o Go Live** (padrão) | A transmissão passa pelo túnel. A voz e as mensagens seguem direto, sem atraso. A câmera não abre para quem assiste. |
-| **O Discord inteiro** | A câmera também funciona, mas a voz passa pela VPN e fica mais lenta. |
+| **Só o Go Live** (padrão) | A transmissão passa pelo túnel. Voz e mensagens usam a conexão direta. |
+| **O Discord inteiro** | Inclui voz e câmera no túnel. A latência depende do servidor escolhido. |
 
 Depois de trocar o modo, saia e entre de novo na chamada.
 
