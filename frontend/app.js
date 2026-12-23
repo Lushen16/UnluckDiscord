@@ -560,7 +560,7 @@ function modalSobre() {
   return `<div class="fundo-modal" data-acao="fechar-sobre" data-chave="modal-sobre">
       <section class="modal sobre" role="dialog" aria-modal="true" aria-labelledby="titulo-sobre">
         <h2 id="titulo-sobre">UnluckDiscord <span class="versao">${esc(versao)}</span></h2>
-        <p>Copyright (C) 2026 Yago Luis</p>
+        <p>Baseado no GoLiveBypass, de bezumiya. Modificações: Copyright (C) 2026 Yago Luis</p>
         <p>Software livre sob GPL-3.0, sem garantia de nenhum tipo.</p>
         <ul class="links-sobre">
           <li><button class="link" data-acao="sobre-link" data-endereco="licenca">${icone('externo')} Licença</button></li>

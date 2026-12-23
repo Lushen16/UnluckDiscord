@@ -185,10 +185,9 @@ A janela e o serviço conversam por um named pipe que só o sistema, os administ
 
 ## Licença e atribuição
 
-O UnluckDiscord é distribuído sob **GPL-3.0** (veja `LICENSE`). É derivado de
-projeto GPL-3.0 de terceiros; autores, trechos reaproveitados e avisos legais
-estão no `NOTICE.md`. A ideia do túnel WireGuard veio do
-[GoLiveBypass](https://github.com/bezumiya/GoLiveBypass) e o login no Proton
+O UnluckDiscord é distribuído sob **GPL-3.0** (veja `LICENSE`). É uma versão
+modificada do [GoLiveBypass](https://github.com/bezumiya/GoLiveBypass), de
+bezumiya; as mudanças e os avisos legais estão no `NOTICE.md`. O login no Proton
 segue o [protonvpn-wg-confgen](https://github.com/hatemosphere/protonvpn-wg-confgen),
 ambos GPL-3.0.
 

@@ -4,8 +4,9 @@ UnluckDiscord — distribuído sob **GPL-3.0** (veja `LICENSE`).
 
 ## Origem
 
-Código inicial derivado de projeto GPL-3.0 de terceiros. As mudanças desta
-versão estão listadas acima.
+UnluckDiscord é uma versão modificada do
+[GoLiveBypass](https://github.com/bezumiya/GoLiveBypass), de bezumiya, sob GPL-3.0.
+Modificado por Yago Luis em 2026. As mudanças estão listadas abaixo.
 
 ## Mudanças nesta versão
 
